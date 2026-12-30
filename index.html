@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Favourite Person</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-void: #050711;
+      --bg-deep: #0b1024;
+      --ink-cursive: #f5efe6;
+      --ink-muted: #d6c8b8;
+      --lilac-seal: #9c7ec4;
+      --lilac-bright: #cbb6eb;
+      --lilac-dark: #4c376b;
+      --gold-highlight: #f7d683;
+      --branch-ink: #1a120e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--ink-cursive);
+      font-family: "Alex Brush", "Great Vibes", cursive;
+      overflow-x: hidden;
+    }
+
+    /* SVG filter definitions */
+    .svg-defs {
+      position: fixed;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* ================= LAYER 1: NIGHT CANOPY & HIGHLIGHTS ================= */
+    .canopy-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 52% 28%, rgba(255, 224, 150, 0.22), transparent 36%),
+        radial-gradient(circle at 22% 68%, rgba(164, 118, 255, 0.2), transparent 42%),
+        radial-gradient(circle at 82% 62%, rgba(79, 209, 197, 0.16), transparent 44%),
+        linear-gradient(180deg, #060814 0%, #0d132b 48%, #070914 100%);
+      transition: opacity 0.6s ease;
+    }
+
+    .swirl-aura {
+      position: absolute;
+      inset: -18%;
+      background:
+        conic-gradient(
+          from 40deg at 50% 45%,
+          rgba(255, 195, 113, 0.14),
+          rgba(186, 128, 255, 0.18),
+          rgba(102, 232, 214, 0.14),
+          rgba(255, 132, 182, 0.14),
+          rgba(255, 195, 113, 0.14)
+        );
+      filter: blur(36px);
+      animation: slowSwirl 34s linear infinite;
+      opacity: 0.85;
+    }
+
+    .canopy-branches-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .night-clouds {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cloud-puff {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(38, 48, 84, 0.58) 0%,
+        rgba(17, 23, 46, 0.24) 55%,
+        transparent 75%
+      );
+      filter: blur(18px);
+      animation: driftCloud 46s linear infinite;
+    }
+
+    .cloud-puff.c1 {
+      width: 460px;
+      height: 140px;
+      top: 12%;
+      left: -25%;
+      animation-duration: 52s;
+    }
+
+    .cloud-puff.c2 {
+      width: 580px;
+      height: 170px;
+      top: 38%;
+      left: -35%;
+      animation-duration: 68s;
+      animation-delay: -18s;
+    }
+
+    .cloud-puff.c3 {
+      width: 420px;
+      height: 125px;
+      top: 72%;
+      left: -20%;
+      animation-duration: 58s;
+      animation-delay: -31s;
+    }
+
+    .highlights-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .spark {
+      position: absolute;
+      border-radius: 50%;
+      animation: twinkle 4.5s ease-in-out infinite;
+    }
+
+    @keyframes slowSwirl {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(180deg) scale(1.06);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    @keyframes driftCloud {
+      0% {
+        transform: translateX(-10vw);
+      }
+      100% {
+        transform: translateX(135vw);
+      }
+    }
+
+    @keyframes twinkle {
+      0%,
+      100% {
+        opacity: 0.25;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    @keyframes floatEnvelope {
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-0.8deg);
+      }
+      50% {
+        transform: translateY(-11px) rotate(0.8deg);
+      }
+    }
+
+    /* ================= LAYER 2: NEW WAY (DARK CIRRUS SKY) ================= */
+    .cirrus-scene {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 75% 18%, rgba(168, 192, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 22% 78%, rgba(120, 145, 210, 0.11), transparent 45%),
+        linear-gradient(180deg, #04060e 0%, #090e1f 52%, #050814 100%);
+    }
+
+    .cirrus-scene.active {
+      display: block;
+    }
+
+    .cirrus-clouds-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.78;
+    }
+
+    .cirrus-content {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 64px 28px 96px;
+      text-align: center;
+    }
+
+    .new-year-heading {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff6df;
+      text-shadow: 0 0 24px rgba(247, 214, 131, 0.35);
+      line-height: 1.45;
+      margin-bottom: 36px;
+      font-size: clamp(1.35rem, 3.2vw, 2.2rem);
+    }
+
+    .new-year-heading span.love-line {
+      display: block;
+      font-size: clamp(1.65rem, 4vw, 2.75rem);
+      color: #ffe7b3;
+      margin-bottom: 8px;
+    }
+
+    .new-year-letter {
+      font-family: "Alex Brush", "Great Vibes", cursive;
+      font-size: clamp(1.95rem, 3.4vw, 2.55rem);
+      line-height: 1.55;
+      color: #f4efe6;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+      text-align: left;
+      background: rgba(8, 12, 26, 0.48);
+      border: 1px solid rgba(215, 224, 255, 0.14);
+      border-radius: 18px;
+      padding: 36px 34px;
+      backdrop-filter: blur(4px);
+    }
+
+    .new-year-letter p + p {
+      margin-top: 22px;
+    }
+
+    .back-btn-wrap {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= MAIN SHELL ================= */
+    .stage {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px 80px;
+    }
+
+    .stage.hidden {
+      display: none;
+    }
+
+    /* ================= FLOATING ROUGH SCROLL ENVELOPE ================= */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: floatEnvelope 6.5s ease-in-out infinite;
+    }
+
+    .envelope-wrapper.opened {
+      display: none;
+    }
+
+    .scroll-envelope {
+      position: relative;
+      width: min(450px, 92vw);
+      aspect-ratio: 1.52 / 1;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 232, 186, 0.35), transparent 55%),
+        radial-gradient(circle at 82% 75%, rgba(92, 62, 34, 0.36), transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(120, 82, 46, 0.05) 0px,
+          rgba(120, 82, 46, 0.05) 2px,
+          transparent 2px,
+          transparent 7px
+        ),
+        linear-gradient(155deg, #c9a775 0%, #b38c59 48%, #8f693b 100%);
+      border-radius: 6px;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.72),
+        inset 0 0 28px rgba(66, 40, 16, 0.45),
+        inset 0 1px 0 rgba(255, 238, 200, 0.45);
+      filter: url(#deckle-scroll-edge);
+      overflow: visible;
+    }
+
+    /* Paper fiber & crease overlay */
+    .scroll-envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background:
+        linear-gradient(
+          32deg,
+          transparent 48.5%,
+          rgba(54, 32, 12, 0.22) 49.8%,
+          rgba(255, 236, 198, 0.18) 50.3%,
+          transparent 51.5%
+        ),
+        linear-gradient(
+          -28deg,
+          transparent 48.5%,
+          rgba(54, 32, 12, 0.18) 50%,
+          transparent 51.5%
+        );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Folded envelope flap lines */
+    .flap-lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Realistic pressed lavender sprig */
+    .pressed-lavender {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-54%, -50%) rotate(-18deg);
+      width: 240px;
+      height: 130px;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 6px rgba(24, 14, 6, 0.45));
+    }
+
+    /* Metallic lilac wax seal button */
+    .lilac-seal-btn {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px solid rgba(235, 218, 255, 0.65);
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 32% 28%, #e4d4fc 0%, #b597df 36%, #7d5da9 74%, #4b336e 100%);
+      box-shadow:
+        0 8px 20px rgba(20, 10, 35, 0.65),
+        inset 0 2px 5px rgba(255, 255, 255, 0.55),
+        inset 0 -5px 10px rgba(45, 25, 75, 0.75);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lilac-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      box-shadow:
+        0 10px 26px rgba(176, 138, 235, 0.45),
+        inset 0 2px 6px rgba(255, 255, 255, 0.7),
+        inset 0 -5px 10px rgba(45, 25, 75, 0.75);
+    }
+
+    .lilac-seal-btn:active {
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    .seal-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(248, 239, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seal-swirl {
+      width: 44px;
+      height: 44px;
+      opacity: 0.9;
+    }
+
+    /* Bottom action area under envelope */
+    .envelope-bottom-bar {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .new-way-btn {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #f3e9ff;
+      background: linear-gradient(135deg, rgba(64, 46, 94, 0.78), rgba(24, 32, 66, 0.85));
+      border: 1px solid rgba(203, 182, 235, 0.45);
+      border-radius: 999px;
+      padding: 11px 26px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .new-way-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(247, 214, 131, 0.7);
+      background: linear-gradient(135deg, rgba(86, 60, 126, 0.88), rgba(33, 44, 88, 0.9));
+    }
+
+    /* ================= UNRAVELED SCROLL LETTER ================= */
+    .letter-container {
+      display: none;
+      width: min(980px, 95vw);
+      margin: 0 auto;
+      opacity: 0;
+      transform: scaleY(0.12);
+      transform-origin: top center;
+      transition: opacity 0.65s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-container.visible {
+      display: block;
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .scroll-rod {
+      height: 18px;
+      width: calc(100% + 26px);
+      margin-left: -13px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        #3d2817 0%,
+        #8a633b 18%,
+        #d6b27c 50%,
+        #8a633b 82%,
+        #3d2817 100%
+      );
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.75),
+        inset 0 2px 3px rgba(255, 240, 204, 0.55);
+      position: relative;
+      z-index: 3;
+    }
+
+    .parchment-sheet {
+      position: relative;
+      padding: 52px clamp(26px, 5.5vw, 72px) 62px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 224, 168, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(166, 134, 212, 0.08), transparent 48%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 244, 220, 0.025) 0px,
+          rgba(255, 244, 220, 0.025) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        linear-gradient(175deg, #2b2019 0%, #1f1713 52%, #17110e 100%);
+      border-left: 1px solid rgba(235, 206, 162, 0.22);
+      border-right: 1px solid rgba(235, 206, 162, 0.22);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.82),
+        inset 0 0 48px rgba(0, 0, 0, 0.55);
+      filter: url(#deckle-scroll-edge);
+    }
+
+    .letter-body {
+      font-family: "Alex Brush", "Great Vibes", cursive;
+      font-size: clamp(1.92rem, 3.1vw, 2.48rem);
+      line-height: 1.56;
+      color: var(--ink-cursive);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+      letter-spacing: 0.01em;
+    }
+
+    .letter-paragraph {
+      margin-bottom: 24px;
+    }
+
+    .sentence-unit {
+      display: inline;
+    }
+
+    /* Botanical branch woven between sentences */
+    .sentence-branch {
+      display: inline-block;
+      vertical-align: middle;
+      width: 68px;
+      height: 22px;
+      margin: 0 6px;
+      opacity: 0.88;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+    }
+
+    .letter-footer-actions {
+      margin-top: 38px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .sentence-branch {
+        width: 48px;
+        height: 18px;
+        margin: 0 3px;
+      }
+
+      .new-year-letter {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG Filters for rough/deckled scroll texture & paper grain -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="deckle-scroll-edge" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.035 0.08"
+          numOctaves="4"
+          seed="17"
+          result="noise"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          scale="6"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ================= DARK NIGHT CANOPY & HIGHLIGHTS BACKDROP ================= -->
+  <div class="canopy-scene" id="canopyScene">
+    <div class="swirl-aura"></div>
+
+    <!-- Swirling night canopy branches & glowing highlights -->
+    <svg class="canopy-branches-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="canopyGlow" cx="52%" cy="38%" r="48%">
+          <stop offset="0%" stop-color="#ffe08a" stop-opacity="0.35" />
+          <stop offset="45%" stop-color="#b98eff" stop-opacity="0.22" />
+          <stop offset="78%" stop-color="#4fd1c5" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#060814" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="barkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#060811" />
+          <stop offset="65%" stop-color="#11162b" />
+          <stop offset="100%" stop-color="#221b38" />
+        </linearGradient>
+      </defs>
+
+      <rect width="1200" height="900" fill="url(#canopyGlow)" />
+
+      <!-- Swirling canopy boughs framing the night sky -->
+      <path
+        d="M -40 880 C 160 660, 290 540, 540 430 C 740 340, 910 200, 1240 40 L 1240 920 L -40 920 Z"
+        fill="rgba(7, 10, 22, 0.32)"
+      />
+      <path
+        d="M 80 910 C 210 690, 350 560, 565 445 C 430 410, 260 310, 110 110"
+        fill="none"
+        stroke="url(#barkGrad)"
+        stroke-width="26"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 565 445 C 710 385, 860 350, 1120 395"
+        fill="none"
+        stroke="url(#barkGrad)"
+        stroke-width="18"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 565 445 C 650 290, 770 175, 980 45"
+        fill="none"
+        stroke="url(#barkGrad)"
+        stroke-width="15"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 330 620 C 220 530, 100 500, -20 520"
+        fill="none"
+        stroke="url(#barkGrad)"
+        stroke-width="12"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 760 370 C 890 480, 1020 560, 1210 620"
+        fill="none"
+        stroke="url(#barkGrad)"
+        stroke-width="11"
+        stroke-linecap="round"
+      />
+    </svg>
+
+    <div class="night-clouds">
+      <div class="cloud-puff c1"></div>
+      <div class="cloud-puff c2"></div>
+      <div class="cloud-puff c3"></div>
+    </div>
+
+    <div class="highlights-layer" id="highlightsLayer"></div>
+  </div>
+
+  <!-- ================= MAIN ENVELOPE & LETTER STAGE ================= -->
+  <main class="stage" id="mainStage">
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="scroll-envelope" id="scrollEnvelope" aria-label="Vintage scroll envelope">
+        <svg class="flap-lines-svg" viewBox="0 0 450 296" preserveAspectRatio="none">
+          <!-- Side folds -->
+          <path
+            d="M 0 0 L 205 156 L 0 296 Z"
+            fill="rgba(76, 48, 22, 0.16)"
+            stroke="rgba(61, 37, 15, 0.35)"
+            stroke-width="1.2"
+          />
+          <path
+            d="M 450 0 L 245 156 L 450 296 Z"
+            fill="rgba(76, 48, 22, 0.16)"
+            stroke="rgba(61, 37, 15, 0.35)"
+            stroke-width="1.2"
+          />
+          <!-- Bottom fold -->
+          <path
+            d="M 0 296 L 225 138 L 450 296 Z"
+            fill="rgba(255, 235, 194, 0.12)"
+            stroke="rgba(61, 37, 15, 0.35)"
+            stroke-width="1.2"
+          />
+          <!-- Top pointed flap -->
+          <path
+            d="M 0 0 L 225 168 L 450 0 Z"
+            fill="rgba(98, 63, 30, 0.22)"
+            stroke="rgba(61, 37, 15, 0.42)"
+            stroke-width="1.4"
+          />
+        </svg>
+
+        <!-- Realistic pressed dried lavender sprig -->
+        <svg class="pressed-lavender" viewBox="0 0 240 130">
+          <!-- Curved dried stem -->
+          <path
+            d="M 18 96 Q 105 74 214 34"
+            fill="none"
+            stroke="#6e7043"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 68 82 Q 86 96 104 102"
+            fill="none"
+            stroke="#787949"
+            stroke-width="1.6"
+          />
+          <path
+            d="M 118 66 Q 134 80 152 86"
+            fill="none"
+            stroke="#787949"
+            stroke-width="1.5"
+          />
+          <!-- Slender pressed leaves -->
+          <ellipse
+            cx="54"
+            cy="92"
+            rx="16"
+            ry="3.6"
+            transform="rotate(-14 54 92)"
+            fill="#696e42"
+            opacity="0.88"
+          />
+          <ellipse
+            cx="96"
+            cy="64"
+            rx="15"
+            ry="3.4"
+            transform="rotate(-26 96 64)"
+            fill="#5e643b"
+            opacity="0.85"
+          />
+          <!-- Dried lavender flower buds -->
+          <g fill="#8c72a8" opacity="0.92">
+            <ellipse cx="144" cy="57" rx="6" ry="3.2" transform="rotate(-24 144 57)" />
+            <ellipse cx="154" cy="51" rx="6.2" ry="3.2" transform="rotate(-20 154 51)" />
+            <ellipse cx="164" cy="48" rx="6.2" ry="3.2" transform="rotate(-18 164 48)" />
+            <ellipse cx="175" cy="43" rx="6" ry="3" transform="rotate(-22 175 43)" />
+            <ellipse cx="185" cy="40" rx="5.5" ry="2.8" transform="rotate(-16 185 40)" />
+            <ellipse cx="196" cy="36" rx="5" ry="2.6" transform="rotate(-20 196 36)" />
+            <ellipse cx="207" cy="33" rx="4.2" ry="2.2" transform="rotate(-18 207 33)" />
+          </g>
+          <g fill="#a68dc4" opacity="0.88">
+            <ellipse cx="149" cy="63" rx="5.5" ry="2.9" transform="rotate(-12 149 63)" />
+            <ellipse cx="160" cy="57" rx="5.5" ry="2.9" transform="rotate(-15 160 57)" />
+            <ellipse cx="171" cy="52" rx="5.2" ry="2.8" transform="rotate(-18 171 52)" />
+            <ellipse cx="182" cy="47" rx="4.8" ry="2.5" transform="rotate(-14 182 47)" />
+            <ellipse cx="193" cy="43" rx="4.2" ry="2.2" transform="rotate(-16 193 43)" />
+          </g>
+        </svg>
+
+        <!-- Metallic lilac wax seal -->
+        <button
+          type="button"
+          class="lilac-seal-btn"
+          id="sealButton"
+          aria-label="Unseal letter"
+        >
+          <span class="seal-ring">
+            <svg class="seal-swirl" viewBox="0 0 48 48">
+              <circle
+                cx="24"
+                cy="24"
+                r="17"
+                fill="none"
+                stroke="#f5ebff"
+                stroke-width="1.3"
+                opacity="0.7"
+              />
+              <path
+                d="M 24 12 C 18 18, 18 30, 24 36 C 30 30, 30 18, 24 12 Z"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="1.4"
+                opacity="0.85"
+              />
+              <circle cx="24" cy="24" r="3" fill="#ffffff" opacity="0.9" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="envelope-bottom-bar">
+        <button type="button" class="new-way-btn" id="openNewWayFromEnvelope">
+          New way
+        </button>
+      </div>
+    </div>
+
+    <!-- Unraveled Scroll Letter -->
+    <section class="letter-container" id="letterContainer" aria-label="Digital letter">
+      <div class="scroll-rod"></div>
+      <article class="parchment-sheet">
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-footer-actions">
+          <button type="button" class="new-way-btn" id="openNewWayFromLetter">
+            New way
+          </button>
+        </div>
+      </article>
+      <div class="scroll-rod"></div>
+    </section>
+  </main>
+
+  <!-- ================= NEW WAY: DARK SKY WITH CIRRUS CLOUDS ================= -->
+  <section class="cirrus-scene" id="cirrusScene" aria-label="New way letter">
+    <svg class="cirrus-clouds-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="cirrusWisps" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a6b8e6" stop-opacity="0" />
+          <stop offset="30%" stop-color="#c9d6f7" stop-opacity="0.22" />
+          <stop offset="65%" stop-color="#9fb3e3" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#a6b8e6" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <!-- Wispy cirrus cloud streaks -->
+      <path
+        d="M -60 150 Q 240 110 560 165 T 1220 135 T 1520 175"
+        fill="none"
+        stroke="url(#cirrusWisps)"
+        stroke-width="26"
+        stroke-linecap="round"
+      />
+      <path
+        d="M -40 205 Q 320 170 680 220 T 1340 190"
+        fill="none"
+        stroke="url(#cirrusWisps)"
+        stroke-width="14"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 80 410 Q 420 365 790 425 T 1460 390"
+        fill="none"
+        stroke="url(#cirrusWisps)"
+        stroke-width="22"
+        stroke-linecap="round"
+      />
+      <path
+        d="M -90 660 Q 280 615 640 675 T 1380 640"
+        fill="none"
+        stroke="url(#cirrusWisps)"
+        stroke-width="28"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 140 720 Q 510 685 880 735 T 1500 705"
+        fill="none"
+        stroke="url(#cirrusWisps)"
+        stroke-width="13"
+        stroke-linecap="round"
+      />
+    </svg>
+
+    <div class="cirrus-content">
+      <h1 class="new-year-heading">
+        <span class="love-line">I LOVE YOU CAELUM</span>
+        HAPPY NEW YEAR SWEETHEART.
+      </h1>
+
+      <div class="new-year-letter">
+        <p>
+          brand-new year just began, and before the noise of tomorrow rushes in, I just wanted to step into it with you first. Whatever 2027 holds, whatever distance we still have to cross, and whatever busy days come our way, my only wish for this new year is simple: more unhurried moments with you, more reasons to watch you smile, and finally closing the space between these screens.
+        </p>
+        <p>
+          May this year bring you calm after every long day, strength for everything you are building, and the quiet certainty that you are never walking through any of it alone. Here is to another year of choosing you, standing behind you, and loving you endlessly.
+        </p>
+        <p>
+          Happy New Year, my baby — though eventually you are going to have to share that title with ours.
+        </p>
+      </div>
+
+      <div class="back-btn-wrap">
+        <button type="button" class="new-way-btn" id="backToEnvelopeBtn">
+          Back to Envelope
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const LETTER_PARAGRAPHS = [
+      "To my favourite person, my love, the man who has somehow become both my peace and my favourite way to lose sleep, and who has no idea how many drafts of this letter exist. If you are reading this with that serious, no-emotion face you wear when you are pretending not to feel anything, please smile. A small one will do. I will feel it from here.",
+      "The year is quietly coming undone. I can feel it in the stillness, in the way the days fold into one another with that strange tenderness that only arrives when something is about to end. I am writing to you in the hour before dawn, when the sky is neither black nor blue but a soft, bruised grey, and the world seems to hold its breath. The room is quiet. The screen is the only light. The cursor blinks at me like it is waiting for me to be brave, and I have rewritten this enough times to know that perfection is a coward’s way of avoiding honesty. So I am going to stop polishing and simply tell you what is true.",
+      "I remember the first time you entered my life. Not the exact date, but the shift. It was like a house that had always been quiet, and then someone opened a window and let the evening in. The curtains moved. The air changed. The rooms became aware of a world beyond their walls. That is what you did to me. You opened something I had kept closed for so long that I had forgotten it was a window at all.",
+      "For a long time, I watched you from a careful distance. You were like a lit window at the end of a cold street: close enough to feel the warmth, far enough that I did not dare knock. I wrote messages and deleted them. I weighed every word until it lost its shape, terrified of crossing a line you had not invited me across, of being the kind of person who mistakes a small kindness for an open door. At night, when sleep would not come, I spoke to the moon. She was the only one awake with me. She spoke of the sun, of light returning, of the patient way the sky waits for morning. I spoke only of you. I told her how you frowned when you were thinking, how your voice changed when you were tired, how you could be in a room full of people and still seem like the quietest thing in it. She listened. She always listened. And when you had no idea how much space you occupied inside my chest, I asked the universe to make you stay. It was not a bargain. It was not a demand. It was the quietest kind of begging, the kind a person does when they have found something they are not ready to lose.",
+      "There is a kind of light that does not announce itself. It does not flood a room or demand to be looked at. It simply rests in a corner and makes everything warmer. That is what your presence is like. On days when the world feels heavy and grey, you arrive like the first pale gold of morning after a long rain. On days when life feels dry and cracked, your steadiness falls on me like water on thirsty ground. You do not try to be extraordinary. That is precisely why you are.",
+      "I know your face the way a sailor knows the shore. I know the serious line between your brows when you are thinking too hard about ordinary things, as if you are solving the world’s oldest equation and the answer is hidden somewhere in the next sentence. I know the light resting on your lashes when you turn your head, and the shadow of your lashes on your cheek when the light comes sideways. I know the way your dark hair rises stubbornly when you are tired, and every time I see it, my hands ache to reach across this distance, smooth it back from your forehead, and leave a kiss there. Not a dramatic kiss, not a performance, just a small, quiet thing that says: I am here. You can stop holding yourself so carefully.",
+      "I know the clean line of your jaw. I know the familiar shape of your nose. I know the way you move through crowded rooms with that grave expression, carrying yourself with a quiet seriousness that makes the rest of the world seem louder than it is. I know your hands. You called them fat once, and I smiled, because to me they are not fat. They are warm. They are familiar, the kind that make a hand feel safe to hold. There is nothing about you I would redraw. I would not change the shape of your fingers or the sound of your voice or the parts of you that you have decided are flaws. I have looked at them long enough to know they are simply you.",
+      "And when you march in an event, the kind with a march past, where everyone is moving in step and you are moving with that serious frown, like a small, determined baby ant on an urgent mission for his ma’am, I forget what I was doing. You look so earnest. So impossibly cute. My baby ant. My serious, marching, impossible boy.",
+      "And your smile. Your laugh. Sometimes I stop laughing just to watch you. I forget the joke. I forget what I was saying. I only remember the sound, the way it starts low and then breaks open, the way your eyes narrow before it arrives. I have heard it in my dreams and woken up smiling at nothing.",
+      "In quiet moments, my mind drifts to your lips. I wonder how tender they will feel on the day there is finally no screen between us, no distance, no careful wording. I wonder what you will say first. I wonder if I will forget every sentence I have ever rehearsed.",
+      "Because it is your eyes that undo me. They are not a lake. They are an abyss, the way still, deep water holds the sky, patient, dark, and impossible to measure. When they meet mine, the noise of the world does not simply fall away; it is pulled under. My breath does not leave me gently. It is drawn out of my chest and forgotten somewhere between your gaze and mine. You pull me inward without touching me, and I go willingly. I look at you and lose my train of thought completely. I look at you and remember why deep water has always frightened me. You do not need to blink. You have already swallowed me whole.",
+      "And then you wink. That small, playful flicker. God. My knees forget their purpose. One eye closes like a curtain drawn quickly on a stage, and the whole performance of my balance ends. I do not faint gracefully. I simply stop being able to stand. I simply soften, entirely, and hope you are there to catch me.",
+      "We call each other husband and wife. I love the sound of it. But sometimes the words feel heavier than love, like designations with duties attached, responsibilities wearing affection’s clothes. I do not want to be your duty. I do not want you to be mine. I want the love beneath the title. I want the soul beneath the name. I believe we are something with a soul, you and I. Something that existed before the words and will remain after them.",
+      "To love someone is to see them as they were meant to be seen, before the world taught them to perform. When I look at you, I see the person beneath the voice people admire and the face people notice. I see the one who keeps going when no one is clapping. I see the one who is tired more often than he admits. I see the one who has learned to carry things in silence because he believes that is what he is supposed to do. And I love him. Not the idea of him. Not the polished version. Him.",
+      "I see the walls you keep, even in your warmest moments. I think somewhere along the way you learned that being a man means being a cliff, standing against the weather, never showing the cracks. But even cliffs are worn by rain. Even mountains are shaped by wind. You do not have to be unshakeable to be loved. I did not fall in love with a wall. I fell in love with the man behind it, the one who is tired, the one who does not always know what to do next. If you fall, I will pick you up. And if I cannot, I will lie down beside you in the dust so you do not have to face the ground alone.",
+      "You are my baby. Always. Even when you are serious. Even when you are tired of being strong. Even when you are pretending you do not need to be held. I want to hold you against my chest and cradle you until you sleep. I want to see if your stubbornness loosens when you are held. I want to trace the bridge of your nose, count your lashes, listen to your heart drumming steady against me. I want to leave tiny kisses on the tip of your nose, your cheeks, your forehead, your chin. One on your head before I sleep. I want to stroke your hair, the same stubborn strands that stand up when you are tired, until your breathing changes and your face goes soft.",
+      "I want to sleep in your arms. I hope you do not push me away in your sleep. I hope you hold on. I hope you admire me a tiny bit, even then. Your arms are the safest place I have never been.",
+      "Loving someone across distance is a strange kind of weather. It is not a storm. It is not a flood. It is the quiet ache of a coastal town that has learned to live without the tide. The boats sit still. The shore waits. And every evening, the town looks toward the horizon and remembers what it is missing. What I crave with you is not grand. It is the most ordinary kind of closeness. I want to tell you goodnight into your shoulder instead of a screen. I want to sit beside you while you are low and not say anything useful. I want to put my hand on your back and leave it there. I want to watch you do something small, make tea, frown at a message, stand at the window lost in thought, and feel that quiet, ridiculous happiness of being in the same room as you.",
+      "I love you in the ordinary hours. I love the thought of you waking slowly, your voice still rough with sleep. I love the idea of you reaching for your tea and forgetting where you put it. I love the way you say my name when you are tired, as though it is the last soft thing you have strength for. I love that you exist. I love that out of all the people in the world, I get to know you like this.",
+      "On days when silence stretches between us, I feel a homesickness for your arms, even though they have never held me. When I see you in dreams, I hold on a little tighter, because some part of me already knows that when I wake, you will be gone. Do you know what it does to a person to miss arms that have never held them? To ache for a voice that has only ever arrived through a screen? To love someone so specifically that even the thought of their name appearing on your screen makes your chest feel tight? You will never know how often I have cried over you in the quiet. You will never know how many times I have swallowed the urge to ask you to tell me I am not as forgettable as your silence sometimes makes me feel.",
+      "You say you forget everything. I remember everything. I remember the weather of your voice. I remember what you said on ordinary days, the small details you left behind, the way you paused before certain words. You are the rain that forgets the ground it touched. I am the ground that remembers.",
+      "There are things I have carried for most of my life. Pride. Caution. The habit of standing a little apart from people so that I would not need them too much. I have worn my self-control like a coat that never comes off. But with you, I set it down. Not because you asked. Not because I lost. Because loving you made my hands tired of holding something so heavy.",
+      "There is a woman in me who spent years handling everything by herself. She is calm. She is logical. She is steady under pressure. If trouble ever finds you, she will rise without hesitation and stand beside you with every version of who I am. But the woman writing this letter is the softer one. The one who cries. The one whose overthinking turns into weather. The one who loves you without knowing how to stop. You already know that both versions of me belong to you. Only one of them has learned to love you without flinching. I hope that one day the other will learn too.",
+      "I am blessed to have you. I do not say it enough. I do not always know how to say it without sounding like I am thanking the universe for a favour it might take back. But I am. Blessed. Every day.",
+      "I am proud of you. Not the loud kind of pride that needs an audience. The quiet kind that sits in the chest and refuses to leave. I am proud of your integrity. I am proud of how hard you work without asking for applause. I am proud of the person you are becoming, even on the days you cannot see him yet. Whatever path your life takes, whatever difficult choices or bold leaps lie ahead, you will not walk through them unseen. You will not celebrate your victories alone.",
+      "You will never be unloved by me. You are too tangled into my soul for that. Even when I am six feet under and the earth has claimed my heart, all that will remain inside it is you.",
+      "I do not know what the year will bring. I do not know how long we will spend waiting for this distance to close, or how many nights I will spend missing you. But I know this: when the year turns, I will be here, with the lamp still on, and a heart that has been yours for longer than you know.",
+      "If you ever doubt that you have been loved, keep this message. Save it somewhere you will find it on the days you forget how loved you are. Let it be the proof.",
+      "Forever yours,\nDharshu, who did not cry while writing this"
+    ];
+
+    function populateCanopyHighlights() {
+      const layer = document.getElementById("highlightsLayer");
+      const palette = ["#ffe699", "#d6b6ff", "#8ef2e3", "#ffadd2", "#ffffff"];
+      for (let i = 0; i < 65; i++) {
+        const dot = document.createElement("span");
+        dot.className = "spark";
+        const size = 2 + (i % 5) * 1.4;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.top = `${(i * 19) % 96}%`;
+        dot.style.left = `${(i * 37 + 7) % 97}%`;
+        const color = palette[i % palette.length];
+        dot.style.background = color;
+        dot.style.boxShadow = `0 0 ${size * 3}px ${color}`;
+        dot.style.animationDelay = `${(i % 9) * 0.45}s`;
+        layer.appendChild(dot);
+      }
+    }
+
+    function createSentenceBranchSVG(variantIndex) {
+      const flip = variantIndex % 2 === 1 ? 'transform="translate(68, 0) scale(-1, 1)"' : "";
+      return `
+        <svg class="sentence-branch" viewBox="0 0 68 22" aria-hidden="true">
+          <g ${flip}>
+            <path
+              d="M 4 12 Q 24 6 42 12 T 64 11"
+              fill="none"
+              stroke="#cbb48e"
+              stroke-width="1.25"
+              stroke-linecap="round"
+            />
+            <path d="M 18 9.5 Q 15 4 11 5" fill="none" stroke="#cbb48e" stroke-width="1.1" />
+            <ellipse cx="11" cy="5" rx="3.4" ry="1.5" transform="rotate(-18 11 5)" fill="#9c7ec4" />
+            <path d="M 36 11 Q 39 16 44 16" fill="none" stroke="#cbb48e" stroke-width="1.1" />
+            <ellipse cx="44" cy="16" rx="3.6" ry="1.5" transform="rotate(14 44 16)" fill="#b89ad9" />
+            <circle cx="55" cy="9" r="1.8" fill="#f7d683" />
+          </g>
+        </svg>
+      `;
+    }
+
+    function buildLetterDOM() {
+      const container = document.getElementById("letterBody");
+      let branchCounter = 0;
+
+      LETTER_PARAGRAPHS.forEach((paraText) => {
+        const p = document.createElement("p");
+        p.className = "letter-paragraph";
+
+        // Split into sentences while keeping punctuation attached
+        const parts = paraText.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [paraText];
+
+        parts.forEach((chunk, idx) => {
+          const trimmed = chunk.trimEnd();
+          const trailingSpace = chunk.slice(trimmed.length);
+
+          const span = document.createElement("span");
+          span.className = "sentence-unit";
+          span.innerHTML = trimmed.replace(/\n/g, "<br>");
+          p.appendChild(span);
+
+          if (idx < parts.length - 1) {
+            p.insertAdjacentHTML("beforeend", createSentenceBranchSVG(branchCounter++));
+          }
+          if (trailingSpace) {
+            p.appendChild(document.createTextNode(trailingSpace));
+          }
+        });
+
+        container.appendChild(p);
+      });
+    }
+
+    function playGentleChime() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
+
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + idx * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + idx * 0.11 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.11 + 1.4);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(ctx.currentTime + idx * 0.11);
+        osc.stop(ctx.currentTime + idx * 0.11 + 1.45);
+      });
+    }
+
+    document.getElementById("sealButton").addEventListener("click", () => {
+      playGentleChime();
+      const wrapper = document.getElementById("envelopeWrapper");
+      const letter = document.getElementById("letterContainer");
+
+      wrapper.classList.add("opened");
+      letter.classList.add("visible");
+      requestAnimationFrame(() => {
+        letter.style.opacity = "1";
+        letter.style.transform = "scaleY(1)";
+      });
+    });
+
+    function showCirrusScene() {
+      document.getElementById("mainStage").classList.add("hidden");
+      document.getElementById("canopyScene").style.opacity = "0";
+      const cirrus = document.getElementById("cirrusScene");
+      cirrus.classList.add("active");
+      cirrus.scrollTop = 0;
+    }
+
+    function hideCirrusScene() {
+      document.getElementById("cirrusScene").classList.remove("active");
+      document.getElementById("canopyScene").style.opacity = "1";
+      document.getElementById("mainStage").classList.remove("hidden");
+    }
+
+    document.getElementById("openNewWayFromEnvelope").addEventListener("click", showCirrusScene);
+    document.getElementById("openNewWayFromLetter").addEventListener("click", showCirrusScene);
+    document.getElementById("backToEnvelopeBtn").addEventListener("click", hideCirrusScene);
+
+    populateCanopyHighlights();
+    buildLetterDOM();
+  </script>
+</body>
+</html>
